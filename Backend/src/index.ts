@@ -13,6 +13,7 @@ import fs from "node:fs"
 import meRouter from "./routes/meRouter"
 import productRouter from "./routes/productRouter"
 import streamRouter from "./routes/streamRouter"
+import checkoutRouter from "./routes/checkoutRouter"
 
 const env = getEnv()
 const app = express()
@@ -28,6 +29,14 @@ app.post("/webhook/clerk", rawJson, async (req, res, next) => {
     }
 })
 
+// app.post("/webhooks/polar", rawJson, async (req, res, next) => {
+//     try {
+//         await polarWebhookHandler(req, res)
+//     } catch (error) {
+//         next(error);
+//     }
+// })
+
 app.use(express.json())
 app.use(cors())
 app.use(clerkMiddleware())
@@ -39,7 +48,7 @@ app.get("/health", (_req, res) => {
 app.get("api/me", meRouter)
 app.get("api/products", productRouter)
 app.get("/api/stream", streamRouter)
-
+app.get("/api/checkout", checkoutRouter)
 
 const publicDir = path.join(process.cwd(), "public");
 if (fs.existsSync(publicDir)) {
