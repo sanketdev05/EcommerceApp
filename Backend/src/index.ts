@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors"
 import "dotenv/config"
+
 import { clerkMiddleware } from '@clerk/express'
 import { clerkWebhookHandler } from "./webhooks/clerk"
 import { getEnv } from "./lib/env"
@@ -8,6 +9,10 @@ import job from "./lib/cron"
 
 import path from "node:path"
 import fs from "node:fs"
+
+import meRouter from "./routes/meRouter"
+import productRouter from "./routes/productRouter"
+import streamRouter from "./routes/streamRouter"
 
 const env = getEnv()
 const app = express()
@@ -27,9 +32,14 @@ app.use(express.json())
 app.use(cors())
 app.use(clerkMiddleware())
 
-app.get("/health", (_req,res) => {
-    res.send({ok: true})
+app.get("/health", (_req, res) => {
+    res.send({ ok: true })
 })
+
+app.get("api/me", meRouter)
+app.get("api/products", productRouter)
+app.get("/api/stream", streamRouter)
+
 
 const publicDir = path.join(process.cwd(), "public");
 if (fs.existsSync(publicDir)) {
@@ -55,7 +65,7 @@ app.listen(env.PORT, () => {
     console.log("listening on port:", env.PORT)
 
     // This will keep deployement alive by sending get request every 14 minutes.
-    if (env.NODE_ENV === "production"){
+    if (env.NODE_ENV === "production") {
         job.start()
     }
 
