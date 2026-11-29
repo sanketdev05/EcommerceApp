@@ -4,6 +4,7 @@ import "dotenv/config"
 
 import { clerkMiddleware } from '@clerk/express'
 import { clerkWebhookHandler } from "./webhooks/clerk"
+import { polarWebhookHandler } from "./webhooks/polar"
 import { getEnv } from "./lib/env"
 import job from "./lib/cron"
 
@@ -29,13 +30,13 @@ app.post("/webhook/clerk", rawJson, async (req, res, next) => {
     }
 })
 
-// app.post("/webhooks/polar", rawJson, async (req, res, next) => {
-//     try {
-//         await polarWebhookHandler(req, res)
-//     } catch (error) {
-//         next(error);
-//     }
-// })
+app.post("/webhooks/polar", rawJson, async (req, res, next) => {
+    try {
+        await polarWebhookHandler(req, res)
+    } catch (error) {
+        next(error);
+    }
+})
 
 app.use(express.json())
 app.use(cors())
