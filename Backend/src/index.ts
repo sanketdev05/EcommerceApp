@@ -18,6 +18,7 @@ import productRouter from "./routes/productRouter"
 import streamRouter from "./routes/streamRouter"
 import checkoutRouter from "./routes/checkoutRouter"
 import adminRouter from "./routes/adminRouter"
+import orderRouter from "./routes/orderRouter"
 
 const env = getEnv()
 const app = express()
@@ -55,6 +56,7 @@ app.get("api/products", productRouter)
 app.get("/api/stream", streamRouter)
 app.get("/api/checkout", checkoutRouter)
 app.get("api/admin", adminRouter)
+app.get("api/order", orderRouter)
 
 const publicDir = path.join(process.cwd(), "public");
 if (fs.existsSync(publicDir)) {
