@@ -5,8 +5,6 @@ import "dotenv/config"
 import path from "node:path"
 import fs from "node:fs"
 
-import * as Sentry from "@sentry/node";
-import { nodeProfilingIntegration } from "@sentry/profiling-node";
 
 import { clerkMiddleware } from '@clerk/express'
 import { clerkWebhookHandler } from "./webhooks/clerk"
