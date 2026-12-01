@@ -5,7 +5,6 @@ import "dotenv/config"
 import path from "node:path"
 import fs from "node:fs"
 
-
 import { clerkMiddleware } from '@clerk/express'
 import { clerkWebhookHandler } from "./webhooks/clerk"
 import { polarWebhookHandler } from "./webhooks/polar"
@@ -18,6 +17,7 @@ import meRouter from "./routes/meRouter"
 import productRouter from "./routes/productRouter"
 import streamRouter from "./routes/streamRouter"
 import checkoutRouter from "./routes/checkoutRouter"
+import adminRouter from "./routes/adminRouter"
 
 const env = getEnv()
 const app = express()
@@ -54,6 +54,7 @@ app.get("api/me", meRouter)
 app.get("api/products", productRouter)
 app.get("/api/stream", streamRouter)
 app.get("/api/checkout", checkoutRouter)
+app.get("api/admin", adminRouter)
 
 const publicDir = path.join(process.cwd(), "public");
 if (fs.existsSync(publicDir)) {
