@@ -38,7 +38,7 @@ export async function apiFetch(path, opts = {}) {
     throw e;
   }
 
-  const data = await res.json();
+  const data = await res.json()
 
   Sentry.addBreadcrumb({
     category: "api",

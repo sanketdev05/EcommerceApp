@@ -51,12 +51,12 @@ app.get("/health", (_req, res) => {
     res.send({ ok: true })
 })
 
-app.get("api/me", meRouter)
-app.get("api/products", productRouter)
-app.get("/api/stream", streamRouter)
-app.get("/api/checkout", checkoutRouter)
-app.get("api/admin", adminRouter)
-app.get("api/order", orderRouter)
+app.use("/api/me", meRouter)
+app.use("/api/products", productRouter)
+app.use("/api/stream", streamRouter)
+app.use("/api/checkout", checkoutRouter)
+app.use("/api/admin", adminRouter)
+app.use("/api/order", orderRouter)
 
 const publicDir = path.join(process.cwd(), "public");
 if (fs.existsSync(publicDir)) {
