@@ -24,7 +24,9 @@ const Navbar = () => {
 
   const role = meData?.user?.role;
 
-  const cartCount = useCart((s) => s.items.reduce((n, line) => n + line.quantity, 0));
+  const cartCount = useCart((s) =>
+    s.items.reduce((n, line) => n + line.quantity, 0),
+  );
 
   return (
     <header className="sticky top-0 z-50 border-b border-base-300 bg-base-100/95 shadow-sm backdrop-blur-md">
@@ -54,7 +56,10 @@ const Navbar = () => {
             </Link>
 
             {role === "admin" ? (
-              <Link to="/admin" className="btn btn-ghost gap-2 font-medium text-secondary">
+              <Link
+                to="/admin"
+                className="btn btn-ghost gap-2 font-medium text-secondary"
+              >
                 <SettingsIcon className="size-6" aria-hidden />
                 <span className="hidden sm:inline">Admin</span>
               </Link>
@@ -77,7 +82,10 @@ const Navbar = () => {
 
           <Show when={"signed-out"}>
             <SignInButton mode="modal">
-              <button type="button" className="btn btn-primary btn-sm gap-1.5 px-3 shadow-md">
+              <button
+                type="button"
+                className="btn btn-primary btn-sm gap-1.5 px-3 shadow-md"
+              >
                 <LogInIcon className="size-4 drop-shadow-sm" aria-hidden />
                 Sign in
               </button>
@@ -87,7 +95,9 @@ const Navbar = () => {
           <Show when={"signed-in"}>
             <div className="flex items-center gap-2 border-l border-base-300 pl-3">
               <UserButton
-                appearance={{ elements: { avatarBox: "h-10 w-10 ring-2 ring-base-300" } }}
+                appearance={{
+                  elements: { avatarBox: "h-10 w-10 ring-2 ring-base-300" },
+                }}
               />
               {role === "support" || role === "admin" ? (
                 <span className="badge badge-primary badge-sm hidden capitalize md:inline-flex">
