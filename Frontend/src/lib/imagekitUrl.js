@@ -1,5 +1,9 @@
 function buildNorthwindTextLayer({ w, h }) {
-  const maxDim = Math.max(w != null && w > 0 ? w : 0, h != null && h > 0 ? h : 0, 200);
+  const maxDim = Math.max(
+    w != null && w > 0 ? w : 0,
+    h != null && h > 0 ? h : 0,
+    200,
+  );
   let fs = 28;
   if (maxDim <= 180) fs = 11;
   else if (maxDim <= 240) fs = 13;
@@ -40,7 +44,10 @@ function isImageKitDeliveryUrl(url) {
   try {
     const u = new URL(url);
     if (u.hostname.endsWith("ik.imagekit.io")) return true;
-    const endpoint = import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT?.replace(/\/$/, "");
+    const endpoint = import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT?.replace(
+      /\/$/,
+      "",
+    );
     if (endpoint && url.startsWith(endpoint)) return true;
     return false;
   } catch {
@@ -78,7 +85,10 @@ export function imageKitOptimizedUrl(url, opts = {}) {
       return u.toString();
     }
 
-    const endpoint = import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT?.replace(/\/$/, "");
+    const endpoint = import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT?.replace(
+      /\/$/,
+      "",
+    );
     if (endpoint && url.startsWith(endpoint)) {
       const epUrl = new URL(endpoint);
       const basePath = epUrl.pathname.replace(/\/$/, "") || "";

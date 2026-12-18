@@ -9,7 +9,7 @@ import { clerkMiddleware } from '@clerk/express'
 import { clerkWebhookHandler } from "./webhooks/clerk"
 import { polarWebhookHandler } from "./webhooks/polar"
 import { getEnv } from "./lib/env"
-import job from "./lib/cron"
+// import job from "./lib/cron"
 import { sentryClerkUserMiddleware } from "./middleware/sentryClerkUser";
 
 
@@ -94,8 +94,8 @@ app.listen(env.PORT, () => {
     console.log("listening on port:", env.PORT)
 
     // This will keep deployement alive by sending get request every 14 minutes.
-    if (env.NODE_ENV === "production") {
-        job.start()
-    }
+    // if (env.NODE_ENV === "production") {
+    //     job.start()
+    // }
 
 })
